@@ -199,7 +199,7 @@ require DL_ROOT . '/partials/site-header.php';
 <section class="section tint verify" id="verify">
   <div class="wrap verify-grid">
     <div>
-      <h2 class="h-section">Obligation-free insurance verification</h2>
+      <h2 class="h-section" id="verify-title">Obligation-free insurance verification</h2>
       <p class="lede">We take all PPO insurance. No Medicaid or Medicare.</p>
       <ul class="marks">
         <?php foreach ( dl_carrier_marks() as $c ) : ?>
@@ -209,10 +209,9 @@ require DL_ROOT . '/partials/site-header.php';
     </div>
     <?php
     $form = array(
-        'id'     => 'home-form',
-        'title'  => 'Check my benefits',
-        'sub'    => 'A specialist reviews your coverage and calls you back.',
-        'button' => 'Check my benefits',
+        'id'         => 'home-form',
+        'labelledby' => 'verify-title',
+        'button'     => 'Check my benefits',
     );
     require DL_ROOT . '/partials/form.php';
     ?>

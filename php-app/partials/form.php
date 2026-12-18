@@ -6,12 +6,15 @@
  *
  * Expects $page, $submitted, and $form:
  *   id       unique per page (two forms can share a page)
- *   title    card heading
- *   sub      one line under it ('' to omit)
- *   button   submit label
- *   heading  heading tag, default h2
- *   class    extra classes on the card
- *   insurance  optional: prefills the insurance field (still editable)
+ *   title       card heading; omit it where the section's own heading
+ *               already says what the form is for, and pass
+ *   labelledby  the id of that heading instead, to name the form
+ *   sub         one line under the title ('' to omit)
+ *   button      submit label
+ *   heading     heading tag, default h2
+ *   class       extra classes on the card
+ *
+ * Every field starts blank, with no placeholder or suggestions.
  *
  * Without JavaScript this is a normal POST to /api/lead.php, which redirects
  * back with ?submitted=1. With it, app.js validates inline, posts JSON, and
@@ -25,19 +28,21 @@ defined( 'DL_ROOT' ) || exit;
 $fid     = $form['id'];
 $tag     = $form['heading'] ?? 'h2';
 $done    = ! empty( $submitted );
-$options = dl_insurance_options();
+$label   = isset( $form['title'] ) ? $fid . '-title' : ( $form['labelledby'] ?? '' );
 
 // No-JS attribution: copy the ad parameters off this request into the post.
 // With JS, app.js sends its landing-time snapshot instead.
 $ad_keys = array( 'gclid', 'gbraid', 'wbraid', 'msclkid', 'utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'campaignid', 'adgroupid', 'creative' );
 ?>
 <div class="lead <?= e( $form['class'] ?? '' ) ?>" id="<?= e( $fid ) ?>-card">
+  <?php if ( isset( $form['title'] ) ) : ?>
   <div class="lead-head">
     <<?= $tag ?> class="lead-title" id="<?= e( $fid ) ?>-title"><?= e( $form['title'] ) ?></<?= $tag ?>>
     <?php if ( '' !== ( $form['sub'] ?? '' ) ) : ?><p class="lead-sub"><?= e( $form['sub'] ) ?></p><?php endif; ?>
   </div>
+  <?php endif; ?>
 
-  <form class="lead-form" id="<?= e( $fid ) ?>" action="/api/lead.php" method="post" novalidate aria-labelledby="<?= e( $fid ) ?>-title" data-lead<?= $done ? ' hidden' : '' ?>>
+  <form class="lead-form" id="<?= e( $fid ) ?>" action="/api/lead.php" method="post" novalidate<?= '' !== $label ? ' aria-labelledby="' . e( $label ) . '"' : '' ?> data-lead<?= $done ? ' hidden' : '' ?>>
     <input type="hidden" name="page" value="<?= e( $page['slug'] ) ?>">
     <?php foreach ( $ad_keys as $k ) : if ( isset( $_GET[ $k ] ) && is_string( $_GET[ $k ] ) ) : ?>
     <input type="hidden" name="<?= e( $k ) ?>" value="<?= e( dl_truncate( $_GET[ $k ], 300 ) ) ?>">
@@ -60,20 +65,17 @@ $ad_keys = array( 'gclid', 'gbraid', 'wbraid', 'msclkid', 'utm_source', 'utm_med
       </div>
       <div class="field">
         <label for="<?= e( $fid ) ?>-phone">Phone</label>
-        <input id="<?= e( $fid ) ?>-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(555) 555-5555" required data-mask="phone" aria-describedby="<?= e( $fid ) ?>-phone-err">
+        <input id="<?= e( $fid ) ?>-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel-national" required data-mask="phone" aria-describedby="<?= e( $fid ) ?>-phone-err">
         <p class="field-err" id="<?= e( $fid ) ?>-phone-err"></p>
       </div>
       <div class="field">
         <label for="<?= e( $fid ) ?>-dob">Date of birth</label>
-        <input id="<?= e( $fid ) ?>-dob" name="dob" inputmode="numeric" autocomplete="bday" placeholder="MM/DD/YYYY" maxlength="10" required data-mask="date" aria-describedby="<?= e( $fid ) ?>-dob-err">
+        <input id="<?= e( $fid ) ?>-dob" name="dob" inputmode="numeric" autocomplete="bday" maxlength="10" required data-mask="date" aria-describedby="<?= e( $fid ) ?>-dob-err">
         <p class="field-err" id="<?= e( $fid ) ?>-dob-err"></p>
       </div>
       <div class="field field-wide">
         <label for="<?= e( $fid ) ?>-ins">Insurance provider</label>
-        <input id="<?= e( $fid ) ?>-ins" name="insurance" list="<?= e( $fid ) ?>-carriers" autocomplete="off" placeholder="Start typing, e.g. Aetna…" value="<?= e( $form['insurance'] ?? '' ) ?>" required aria-describedby="<?= e( $fid ) ?>-ins-err">
-        <datalist id="<?= e( $fid ) ?>-carriers">
-          <?php foreach ( $options as $o ) : ?><option value="<?= e( $o ) ?>"></option><?php endforeach; ?>
-        </datalist>
+        <input id="<?= e( $fid ) ?>-ins" name="insurance" autocomplete="off" required aria-describedby="<?= e( $fid ) ?>-ins-err">
         <p class="field-err" id="<?= e( $fid ) ?>-ins-err"></p>
       </div>
       <div class="field field-wide">

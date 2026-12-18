@@ -10,6 +10,12 @@
 .head p { margin-top: 4px; color: #1e293b; }
 .ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
 .ctas.center { justify-content: center; margin-top: 36px; }
+/* The hero's pair stays side by side on phones, as on the live page. */
+@media (max-width: 560px) {
+  .hero .ctas { flex-wrap: nowrap; gap: 10px; }
+  .hero .ctas .btn { flex: 1 1 0; min-width: 0; padding-inline: .6em; font-size: clamp(.78rem, 3.6vw, .92rem); white-space: normal; text-align: center; }
+  .hero .ctas .btn .ic { display: none; }
+}
 .on-dark { color: #fff; }
 .on-dark h2, .on-dark h3 { color: #fff; }
 

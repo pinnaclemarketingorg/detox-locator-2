@@ -133,7 +133,7 @@ require DL_ROOT . '/partials/lp-header.php';
   <div class="wrap">
     <div class="head">
       <img class="care-mark" src="/assets/img/icons/program-mark.svg" width="62" height="59" alt="" loading="lazy" data-reveal="zoom">
-      <h2 id="care-title" data-reveal="fade">Care for the Whole Person</h2>
+      <h2 id="care-title" data-reveal="fade">Available Treatment Programs</h2>
       <p data-reveal="up">Therapies and Support Beyond Detox</p>
     </div>
     <ul class="care-grid">
@@ -198,11 +198,9 @@ require DL_ROOT . '/partials/lp-header.php';
     <div id="verify">
       <?php
       $form = array(
-          'id'     => 'lpa-form',
-          'title'     => $carrier ? 'Check my ' . $carrier['name'] . ' benefits' : 'Check my benefits',
-          'sub'       => 'A specialist reviews your coverage and calls you back.',
-          'button'    => 'Verify Insurance Now',
-          'insurance' => $carrier['name'] ?? '',
+          'id'         => 'lpa-form',
+          'labelledby' => 'insurance-title',
+          'button'     => 'Verify Insurance Now',
       );
       require DL_ROOT . '/partials/form.php';
       ?>

@@ -168,13 +168,6 @@ function dl_carrier_marks(): array {
 	);
 }
 
-/** Suggestions for the insurance field. Free text is still accepted. */
-function dl_insurance_options(): array {
-	return array(
-		'Aetna', 'Anthem', 'Blue Cross Blue Shield', 'Cigna', 'GEHA', 'Harvard Pilgrim',
-		'Highmark', 'Horizon BCBS', 'Medica', 'Providence', 'UMR', 'UnitedHealthcare',
-	);
-}
 
 /**
  * The team on /about/, from invigoratebh.com/our-team/ (names, credentials,
