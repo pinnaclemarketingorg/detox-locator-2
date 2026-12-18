@@ -78,8 +78,7 @@ $ad_keys = array( 'gclid', 'gbraid', 'wbraid', 'msclkid', 'utm_source', 'utm_med
       </div>
       <div class="field field-wide">
         <label for="<?= e( $fid ) ?>-pol">Member ID / policy number</label>
-        <input id="<?= e( $fid ) ?>-pol" name="policy" autocomplete="off" spellcheck="false" autocapitalize="characters" required aria-describedby="<?= e( $fid ) ?>-pol-hint <?= e( $fid ) ?>-pol-err">
-        <p class="field-hint" id="<?= e( $fid ) ?>-pol-hint">It’s on the front of your insurance card.</p>
+        <input id="<?= e( $fid ) ?>-pol" name="policy" autocomplete="off" spellcheck="false" autocapitalize="characters" required aria-describedby="<?= e( $fid ) ?>-pol-err">
         <p class="field-err" id="<?= e( $fid ) ?>-pol-err"></p>
       </div>
     </div>

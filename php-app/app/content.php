@@ -129,15 +129,15 @@ function dl_carrier_mark( string $file ): ?array {
  */
 function dl_carrier_tiles(): array {
 	return array(
-		array( 'file' => 'cigna', 'alt' => 'Cigna' ),
-		array( 'file' => 'harvard', 'alt' => 'Harvard Pilgrim Health Care' ),
-		array( 'file' => 'geha', 'alt' => 'GEHA' ),
-		array( 'file' => 'bluecross', 'alt' => 'Blue Cross Blue Shield' ),
 		array( 'file' => 'anthem', 'alt' => 'Anthem Blue Cross Blue Shield' ),
 		array( 'file' => 'aetna', 'alt' => 'Aetna' ),
+		array( 'file' => 'bluecross', 'alt' => 'Blue Cross Blue Shield' ),
+		array( 'file' => 'cigna', 'alt' => 'Cigna' ),
+		array( 'file' => 'umr', 'alt' => 'UMR' ),
+		array( 'file' => 'geha', 'alt' => 'GEHA' ),
+		array( 'file' => 'harvard', 'alt' => 'Harvard Pilgrim Health Care' ),
 		array( 'file' => 'horizon', 'alt' => 'Horizon Blue Cross Blue Shield' ),
 		array( 'file' => 'highmark', 'alt' => 'Highmark' ),
-		array( 'file' => 'umr', 'alt' => 'UMR' ),
 		array( 'file' => 'medica', 'alt' => 'Medica' ),
 		array( 'file' => 'providence', 'alt' => 'Providence' ),
 	);

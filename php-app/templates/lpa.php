@@ -192,6 +192,7 @@ require DL_ROOT . '/partials/lp-header.php';
         <?php foreach ( $tiles as $c ) : ?>
         <li><img src="/assets/img/carriers-tile/<?= e( $c['file'] ) ?>.webp" width="300" height="185" alt="<?= e( $c['alt'] ) ?>" loading="lazy"></li>
         <?php endforeach; ?>
+        <li><a class="tile-more" href="#verify" data-more-open="more-carriers" aria-haspopup="dialog" data-cta="more-carriers">+ More</a></li>
       </ul>
     </div>
     <div id="verify">
@@ -208,6 +209,19 @@ require DL_ROOT . '/partials/lp-header.php';
     </div>
   </div>
 </section>
+
+<?php /* Opened by the "+ More" tile (app.js §9). Without JS the tile just
+         jumps to the form. */ ?>
+<dialog class="more-dialog" id="more-carriers" aria-labelledby="more-title">
+  <button class="more-close" type="button" data-more-close aria-label="Close"><?= dl_icon( 'close' ) ?></button>
+  <h2 id="more-title">Don’t see your insurance?</h2>
+  <p>The logos shown are a sample of the insurance providers we most often help people use for treatment. Many other providers are accepted too.</p>
+  <p>Send us your details for a free benefits check, or call and we’ll check your coverage while you’re on the phone.</p>
+  <div class="more-ctas">
+    <a class="btn btn-primary" href="#verify" data-more-verify data-cta="verify-more">Check my benefits</a>
+    <a class="btn btn-outline" href="<?= e( $page['tel'] ) ?>" data-cta="call-more"><?= dl_icon( 'phone' ) ?>Call <?= e( $page['phone'] ) ?></a>
+  </div>
+</dialog>
 
 </main>
 

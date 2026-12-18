@@ -163,7 +163,6 @@ button, a, label, input[type="checkbox"] { touch-action: manipulation; }
 .field input:focus { outline: none; background: #fff; border-color: var(--violet); box-shadow: 0 0 0 4px rgba(43, 35, 138, .16); }
 .field input[aria-invalid="true"] { border-color: var(--err); background: #fff; }
 .field input[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgba(180, 35, 24, .14); }
-.field-hint { margin-top: 5px; font-size: .8rem; color: var(--muted); }
 .field-err { margin-top: 5px; font-size: .82rem; font-weight: 600; color: var(--err); }
 .field-err:empty { display: none; }
 

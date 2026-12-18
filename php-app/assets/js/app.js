@@ -101,7 +101,7 @@
     },
     dob: function (v) { return validDob(v.trim()) ? '' : 'Enter your date of birth as MM/DD/YYYY.'; },
     insurance: function (v) { return v.trim() ? '' : 'Enter your insurance provider, as it appears on your card.'; },
-    policy: function (v) { return v.trim() ? '' : 'Enter your member ID. It’s on the front of your insurance card.'; },
+    policy: function (v) { return v.trim() ? '' : 'Enter your member ID.'; },
     consent: function (_, el) { return el.checked ? '' : 'Check the box so our team can contact you.'; }
   };
 
@@ -316,5 +316,29 @@
   } else {
     reveals.forEach(function (el) { el.classList.add('is-in'); });
   }
+  /* ---------------------------------------------------------------------
+     9. "+ More" carriers pop-up (A pages). The tile is a link to the form,
+     so without JS, or a browser with no <dialog>, it still goes somewhere.
+     ------------------------------------------------------------------- */
+  document.querySelectorAll('[data-more-open]').forEach(function (opener) {
+    var dlg = document.getElementById(opener.getAttribute('data-more-open'));
+    if (!dlg || typeof dlg.showModal !== 'function') return;
+    opener.addEventListener('click', function (e) { e.preventDefault(); dlg.showModal(); });
+    dlg.addEventListener('click', function (e) {
+      // A click on the backdrop lands on the dialog itself.
+      if (e.target === dlg || e.target.closest('[data-more-close]')) dlg.close();
+    });
+    var verify = dlg.querySelector('[data-more-verify]');
+    if (verify) verify.addEventListener('click', function (e) {
+      e.preventDefault();
+      dlg.close();
+      var form = document.getElementById('verify');
+      var first = form && form.querySelector('input:not([type=hidden])');
+      if (!form) return;
+      form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+      if (first) first.focus({ preventScroll: true });
+    });
+  });
+
   window.dlReady = true;
 })();
