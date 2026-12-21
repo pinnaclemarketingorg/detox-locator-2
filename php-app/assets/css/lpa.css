@@ -100,8 +100,10 @@ html:not(.js) .lp-top, .lp-top.is-solid { background: #fff; box-shadow: 0 1px 0 
 @media (max-width: 899px) { .first-step-grid { text-align: center; } .first-step p { margin-inline: auto; } .first-step-mark { width: min(230px, 60vw); } }
 
 /* ---------- Programs: a white panel set into the indigo band ------------ */
-.programs { background: var(--ink); padding-inline: clamp(10px, 5.6vw, 80px); }
-.programs-panel { max-width: 1280px; margin-inline: auto; background: #fff; padding: clamp(48px, 5.6vw, 80px) clamp(16px, 2.2vw, 32px); }
+/* The band continues First Step's indigo (pulled up 1px so no seam shows
+   between them) and frames the panel on the sides and below. */
+.programs { background: var(--ink); margin-top: -1px; padding: 0 clamp(14px, 5.6vw, 80px) clamp(14px, 5.6vw, 80px); }
+.programs-panel { max-width: 1280px; margin-inline: auto; background: #fff; border-radius: var(--r); padding: clamp(48px, 5.6vw, 80px) clamp(16px, 2.2vw, 32px); }
 .program-grid { display: grid; gap: 20px; max-width: 1216px; margin-inline: auto; }
 @media (min-width: 820px) { .program-grid { grid-template-columns: repeat(3, 1fr); } }
 .program { border-radius: 12px; padding: 32px; color: #000; }
