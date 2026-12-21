@@ -1,8 +1,8 @@
 <?php
 /**
- * Landing page header: logo, call, verify. Fixed to the top, clear over the
- * hero and solid once the page scrolls (app.js §7), like the live navbar,
- * with the call button the live one lacked.
+ * Landing page header: logo, plus verify on desktop and a round call button
+ * on phones (lpa.css). Fixed to the top, clear over the hero and solid once
+ * the page scrolls (app.js §7), like the live navbar.
  *
  * The number is always this page's own ($page['phone']), so /lpa-bing/ shows
  * the Bing number and nothing here can borrow another page's. No links off

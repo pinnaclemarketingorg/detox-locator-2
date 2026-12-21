@@ -39,6 +39,8 @@ html:not(.js) .lp-top, .lp-top.is-solid { background: #fff; box-shadow: 0 1px 0 
 .lp-top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 92px; padding-inline: max(var(--gutter), (100% - var(--wrap)) / 2); }
 .lp-top-logo { width: clamp(124px, 12vw, 172px); height: auto; }
 .lp-top-actions { display: flex; align-items: center; gap: 12px; }
+/* Desktop shows only the verify button; phones only the round call button. */
+@media (min-width: 900px) { .lp-top-call { display: none; } }
 @media (max-width: 899px) {
   .lp-top-row { min-height: 70px; }
   .lp-top-verify { display: none; }
