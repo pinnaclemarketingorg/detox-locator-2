@@ -155,9 +155,9 @@ require DL_ROOT . '/partials/lp-header.php';
 <section class="stories on-dark" aria-labelledby="stories-title">
   <div class="wrap stories-top">
     <img class="stories-photo" src="/assets/img/photos/woman-on-phone-560.webp" srcset="/assets/img/photos/woman-on-phone-560.webp 560w, /assets/img/photos/woman-on-phone.webp 900w" sizes="(min-width: 900px) 300px, calc(100vw - 2 * var(--gutter))" width="560" height="801" alt="A smiling woman talking on her phone" loading="lazy">
-    <div class="stories-intro" data-reveal="fade">
-      <h2 id="stories-title">Real Recovery Stories</h2>
-      <img class="google-reviews" src="/assets/img/icons/google-reviews.webp" width="340" height="192" alt="Google Reviews, five stars" loading="lazy">
+    <div class="stories-intro">
+      <h2 id="stories-title" data-reveal="fade">Real Recovery Stories</h2>
+      <img class="google-reviews" data-reveal="fade" src="/assets/img/icons/google-reviews.webp" width="340" height="192" alt="Google Reviews, five stars" loading="lazy">
     </div>
     <div class="rail-btns">
       <button class="rail-btn" type="button" data-rail="prev" aria-controls="stories-rail" aria-label="Previous reviews"><?= dl_icon( 'prev' ) ?></button>
