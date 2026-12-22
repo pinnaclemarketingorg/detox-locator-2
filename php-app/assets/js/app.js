@@ -11,7 +11,8 @@
      7. Landing page header    solid once the page scrolls
      8. Entrance animations    the live pages' fade/rise/zoom, once each
 
-   Nothing personal ever goes into dataLayer. This is an addiction-treatment
+   No tag manager is installed, so nothing reads dataLayer today; the events
+   are there for any Google tag added later. Nothing personal ever goes in. This is an addiction-treatment
    site: names, phone numbers, dates of birth and carriers stay in the POST to
    /api/lead.php and never reach GA4 or the ad platforms.
    ========================================================================== */
@@ -199,8 +200,8 @@
             return;
           }
           // Confirm either way; the confirmation carries the call button.
-          // The real outcome goes to GTM, so a silent CTM outage shows up in
-          // GA4 instead of looking like zero demand.
+          // The real outcome goes to dataLayer, so an analytics tag could tell
+          // a silent CTM outage from zero demand.
           track(res.body.delivered
             ? { event: 'generate_lead', form_id: form.id, lead_status: 'delivered' }
             : { event: 'lead_failed', form_id: form.id, lead_status: res.body.reason || 'unknown' });

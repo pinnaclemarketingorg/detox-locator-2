@@ -17,7 +17,6 @@
 
 defined( 'DL_ROOT' ) || exit;
 
-$gtm     = dl_cfg( 'gtm_id' );
 $clarity = dl_cfg( 'clarity_id' );
 $ctm     = dl_cfg( 'ctm_account' );
 ?>
@@ -72,14 +71,6 @@ $ctm     = dl_cfg( 'ctm_account' );
 
 <style><?= dl_inline_css( ...$css ) ?></style>
 
-<?php if ( '' !== $gtm ) : ?>
-<!-- Google Tag Manager, fetched on window load. dataLayer exists immediately,
-     so anything pushed before GTM arrives (generate_lead included) queues and
-     is processed when it does — only the download waits. -->
-<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});
-function go(){var f=d.getElementsByTagName(s)[0],j=d.createElement(s);j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i;f.parentNode.insertBefore(j,f);}
-if(d.readyState==='complete'){go();}else{w.addEventListener('load',go);}})(window,document,'script','dataLayer',<?= json_encode( $gtm ) ?>);</script>
-<?php endif; ?>
 <?php if ( '' !== $clarity ) : ?>
 <!-- Microsoft Clarity, also after load. -->
 <script>(function(c,l,a,r,i){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
@@ -95,7 +86,4 @@ if(l.readyState==='complete'){go();}else{c.addEventListener('load',go);}})(windo
 <script defer src="<?= e( dl_asset( 'js/app.js' ) ) ?>"></script>
 </head>
 <body class="<?= e( $body_class ?? '' ) ?>">
-<?php if ( '' !== $gtm ) : ?>
-<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=<?= e( $gtm ) ?>" height="0" width="0" style="display:none;visibility:hidden" title="Google Tag Manager"></iframe></noscript>
-<?php endif; ?>
 <a class="skip-link" href="#main">Skip to content</a>

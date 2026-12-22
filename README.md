@@ -54,8 +54,10 @@ It posts to `/api/lead.php`, which sends it to the CTM FormReactor using the
 custom field names already configured there (`patient_name`,
 `date_of_birth`, `insurance`, `policy_id`, `landing_page`, `utm_*`,
 `consent`) and click IDs under `paid_attribution[]`. Ad parameters are
-captured on landing and travel with the lead. GTM gets `generate_lead` on a
-confirmed delivery and `lead_failed` otherwise — never any personal data.
+captured on landing and travel with the lead. The page pushes
+`generate_lead` to `dataLayer` on a confirmed delivery and `lead_failed`
+otherwise, never any personal data. No tag manager is installed, so nothing
+reads them unless one is added.
 Without JavaScript it is a normal POST that comes back with `?submitted=1`.
 
 ## Layout

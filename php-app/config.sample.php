@@ -47,9 +47,7 @@ return array(
 	/* CTM account for t.js (//<account>.tctm.co/t.js). Public. */
 	'ctm_account'     => '374183',
 
-	/* Google Tag Manager and Microsoft Clarity, as on the live site. Set
-	   either to '' to leave it off. */
-	'gtm_id'          => 'GTM-T6QJLCFS',
+	/* Microsoft Clarity, as on the live site. Set to '' to leave it off. */
 	'clarity_id'      => 'q0ni5lkall',
 
 	/*

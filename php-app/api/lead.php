@@ -102,7 +102,7 @@ $result = dl_deliver_lead( $lead, $attribution, dl_field( $input, 'visitor_sid',
 /*
  * A no-JS visitor sees the confirmation either way: it carries the call
  * button, and making them re-type the form loses more enquiries than it
- * saves. The JSON caller gets the real outcome, which the page reports to
- * GTM.
+ * saves. The JSON caller gets the real outcome, which the page pushes to
+ * dataLayer.
  */
 $is_json ? dl_json( $result ) : dl_back( $page, true );

@@ -36,7 +36,7 @@ function dl_normalize_phone( string $raw ): string {
  * Hand a lead to CTM.
  *
  * Returns the real outcome rather than always claiming success, so a
- * misconfiguration shows up (in GTM as lead_failed, and in the PHP error log)
+ * misconfiguration shows up (as lead_failed in dataLayer, and in the PHP error log)
  * instead of silently eating enquiries.
  *
  * @param array<string,string> $lead        Normalised field values.

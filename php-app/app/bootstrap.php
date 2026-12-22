@@ -64,7 +64,6 @@ function dl_config(): array {
 		'ctm_account'     => '374183',
 		'ctm_formreactor' => '',
 		'ctm_key'         => '',
-		'gtm_id'          => 'GTM-T6QJLCFS',
 		'clarity_id'      => 'q0ni5lkall',
 		// Public by design: the browser sends it to ipinfo.io, exactly as the
 		// live /lpa-2-dli/ did. Restrict it to this domain in the IPInfo dashboard.
